@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./RegisterPage.css";
 
 function RegisterPage() {
+  const [companyCode, setCompanyCode] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -10,18 +11,28 @@ function RegisterPage() {
       <h1>Shift Tool</h1>
       <h3>新規登録</h3>
       <form>
+        <p>企業コード</p>
+        <input
+          type="text"
+          placeholder="企業コード"
+          value={companyCode}
+          onChange={(e) => setCompanyCode(e.target.value)}
+        />
+        <p>お名前</p>
         <input
           type="text"
           placeholder="名前"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
+        <p>メールアドレス</p>
         <input
           type="email"
           placeholder="メールアドレス"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
+        <p>パスワード</p>
         <input
           type="password"
           placeholder="パスワード"
@@ -37,7 +48,7 @@ function RegisterPage() {
               headers: {
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({ name, email, password }),
+              body: JSON.stringify({ companyCode, name, email, password }),
             })
               .then((res) => res.json())
               .then((data) => {

@@ -12,12 +12,12 @@ app.get("/", (_, res) => {
   res.send("Shift API Running");
 });
 app.post("/register", async (req, res) => {
-  const { name, email, password } = req.body;
+  const { companyCode, name, email, password } = req.body;
   const hashedPassword = await bcrypt.hash(password, 10);
 
   await pool.query(
-    "INSERT INTO users (username, email, password) VALUES ($1, $2, $3) RETURNING *",
-    [name, email, hashedPassword],
+    "INSERT INTO users (companycode, username, email, password) VALUES ($1, $2, $3, $4) RETURNING *",
+    [companyCode, name, email, hashedPassword],
   );
 
   res.json({ message: "登録データ受信成功" });
