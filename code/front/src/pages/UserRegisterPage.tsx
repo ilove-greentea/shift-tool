@@ -1,7 +1,9 @@
-import { useState } from "react";
-import "./RegisterPage.css";
+import "./UserRegisterPage.css";
 
-function RegisterPage() {
+import { useState } from "react";
+import { Link } from "react-router-dom";
+
+function UserRegisterPage() {
   const [companyCode, setCompanyCode] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -58,9 +60,10 @@ function RegisterPage() {
         >
           登録
         </button>
+        <Link to="/CompanyRegister">企業の登録はこちらから</Link>
       </form>
     </div>
   );
 }
 
-export default RegisterPage;
+export default UserRegisterPage;
