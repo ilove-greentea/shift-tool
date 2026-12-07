@@ -1,22 +1,18 @@
 import { useState } from "react";
 
 function CompanyRegisterPage() {
-  const [companyCode, setCompanyCode] = useState("");
   const [companyName, setCompanyName] = useState("");
-  const [representativeName, setRepresentativeName] = useState("");
   const [telephone, setTelephone] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   return (
     <div>
       <h1>Shift Tool</h1>
       <h3>企業登録</h3>
       <form>
-        <p>企業コード</p>
-        <input
-          type="text"
-          placeholder="企業コード"
-          value={companyCode}
-          onChange={(e) => setCompanyCode(e.target.value)}
-        />
+        <h4>企業情報</h4>
         <p>企業名</p>
         <input
           type="text"
@@ -24,19 +20,34 @@ function CompanyRegisterPage() {
           value={companyName}
           onChange={(e) => setCompanyName(e.target.value)}
         />
-        <p>代表者名</p>
-        <input
-          type="text"
-          placeholder="代表者名"
-          value={representativeName}
-          onChange={(e) => setRepresentativeName(e.target.value)}
-        />
         <p>電話番号</p>
         <input
           type="text"
           placeholder="電話番号"
           value={telephone}
           onChange={(e) => setTelephone(e.target.value)}
+        />
+        <h4>管理者情報</h4>
+        <p>お名前</p>
+        <input
+          type="text"
+          placeholder="お名前"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <p>メールアドレス</p>
+        <input
+          type="email"
+          placeholder="メールアドレス"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <p>パスワード</p>
+        <input
+          type="password"
+          placeholder="パスワード"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
         />
         <button
           type="submit"
@@ -48,16 +59,18 @@ function CompanyRegisterPage() {
                 "Content-Type": "application/json",
               },
               body: JSON.stringify({
-                companyCode,
                 companyName,
-                representativeName,
                 telephone,
+                name,
+                email,
+                password,
               }),
             })
               .then((res) => res.json())
               .then((data) => {
                 console.log(data);
               });
+            console.log("送信完了");
           }}
         >
           登録
