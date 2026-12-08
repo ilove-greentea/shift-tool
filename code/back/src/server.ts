@@ -11,6 +11,27 @@ app.use(express.json());
 app.get("/", (_, res) => {
   res.send("Shift API Running");
 });
+
+app.post("/login", async (req, res) => {
+  const { email, password } = req.body;
+
+  const userResult = await pool.query("SELECT * FROM users WHERE email = $1", [
+    email,
+  ]);
+
+  if (userResult.rows.length === 0) {
+    return res.status(400).json({ message: "ユーザーが存在しません" });
+  }
+
+  const isMatch = await bcrypt.compare(password, userResult.rows[0].password);
+
+  if (!isMatch) {
+    return res.status(400).json({ message: "パスワードが間違っています" });
+  }
+
+  res.json({ message: "ログイン成功" });
+});
+
 app.post("/register", async (req, res) => {
   const { companyCode, name, email, password } = req.body;
   const hashedPassword = await bcrypt.hash(password, 10);
