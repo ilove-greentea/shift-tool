@@ -16,41 +16,6 @@ app.get("/", (_, res) => {
   res.send("Shift API Running");
 });
 
-/* ユーザーのログイン処理 */
-app.post("/login", async (req, res) => {
-  const { email, password } = req.body;
-
-  const userResult = await pool.query("SELECT * FROM users WHERE email = $1", [
-    email,
-  ]);
-
-  /*const loginErrorMessage = "メールアドレスまたはパスワードが違います";リリース時に実装*/
-
-  if (userResult.rows.length === 0) {
-    return res.status(400).json({ message: "ユーザーが存在しません" });
-    /*return res.status(400).json({ message: loginErrorMessage });リリース時に実装*/
-  }
-
-  const isMatch = await bcrypt.compare(password, userResult.rows[0].password);
-
-  if (!isMatch) {
-    return res.status(400).json({ message: "パスワードが間違っています" });
-    /*return res.status(400).json({ message: loginErrorMessage });リリース時に実装*/
-  }
-
-  const token = jwt.sign(
-    {
-      userId: userResult.rows[0].id,
-      companyId: userResult.rows[0].company_id,
-      role: userResult.rows[0].role,
-    },
-    process.env.JWT_SECRET as string,
-    { expiresIn: "1d" },
-  );
-
-  res.json({ message: "ログイン成功", token });
-});
-
 /* ユーザーの登録処理 */
 app.post("/register", async (req, res) => {
   const { companyCode, name, email, password } = req.body;
@@ -92,6 +57,62 @@ app.post("/company/register", async (req, res) => {
   );
 
   res.json({ message: "企業登録成功", companyCode });
+});
+
+/* ユーザーのログイン処理 */
+app.post("/login", async (req, res) => {
+  const { email, password } = req.body;
+
+  const userResult = await pool.query("SELECT * FROM users WHERE email = $1", [
+    email,
+  ]);
+
+  /*const loginErrorMessage = "メールアドレスまたはパスワードが違います";リリース時に実装*/
+
+  if (userResult.rows.length === 0) {
+    return res.status(400).json({ message: "ユーザーが存在しません" });
+    /*return res.status(400).json({ message: loginErrorMessage });リリース時に実装*/
+  }
+
+  const isMatch = await bcrypt.compare(password, userResult.rows[0].password);
+
+  if (!isMatch) {
+    return res.status(400).json({ message: "パスワードが間違っています" });
+    /*return res.status(400).json({ message: loginErrorMessage });リリース時に実装*/
+  }
+
+  const token = jwt.sign(
+    {
+      userId: userResult.rows[0].id,
+      companyId: userResult.rows[0].company_id,
+      role: userResult.rows[0].role,
+    },
+    process.env.JWT_SECRET as string,
+    { expiresIn: "1d" },
+  );
+
+  res.json({ message: "ログイン成功", token });
+});
+
+/* トークンの検証処理 */
+app.get("/auth/verify", (req, res) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader) {
+    return res.status(401).json({ valid: false });
+  }
+
+  const token = authHeader.split(" ")[1];
+
+  if (!token) {
+    return res.status(401).json({ valid: false });
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET as string);
+    res.json({ valid: true, decoded });
+  } catch (error) {
+    res.status(401).json({ valid: false });
+  }
 });
 
 const PORT = 3000;
