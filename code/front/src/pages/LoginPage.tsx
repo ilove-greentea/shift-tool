@@ -42,7 +42,11 @@ function LoginPage() {
               .then((data) => {
                 if (data.token) {
                   localStorage.setItem("token", data.token);
-                  navigate("/Home");
+                  if (data.role === "user") {
+                    navigate("/Home-Employee");
+                  } else if (data.role === "admin") {
+                    navigate("/Home-Admin");
+                  }
                 } else {
                   alert("ログイン失敗");
                 }

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-function HomePage() {
+function AdminHomePage() {
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -28,9 +28,9 @@ function HomePage() {
   return (
     <div>
       <h1>Shift Tool</h1>
-      <h2>ホーム</h2>
+      <h2>管理者ホーム</h2>
     </div>
   );
 }
 
-export default HomePage;
+export default AdminHomePage;

@@ -81,17 +81,19 @@ app.post("/login", async (req, res) => {
     /*return res.status(400).json({ message: loginErrorMessage });リリース時に実装*/
   }
 
+  const role = userResult.rows[0].role;
+
   const token = jwt.sign(
     {
       userId: userResult.rows[0].id,
       companyId: userResult.rows[0].company_id,
-      role: userResult.rows[0].role,
+      role: role,
     },
     process.env.JWT_SECRET as string,
     { expiresIn: "1d" },
   );
 
-  res.json({ message: "ログイン成功", token });
+  res.json({ message: "ログイン成功", token, role });
 });
 
 /* トークンの検証処理 */
