@@ -1,11 +1,12 @@
 import "./LoginPage.css";
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   return (
     <div>
@@ -39,9 +40,9 @@ function LoginPage() {
             })
               .then((res) => res.json())
               .then((data) => {
-                console.log(data);
-                if (data.message === "ログイン成功") {
-                  alert("ログイン成功");
+                if (data.token) {
+                  localStorage.setItem("token", data.token);
+                  navigate("/Home");
                 } else {
                   alert("ログイン失敗");
                 }

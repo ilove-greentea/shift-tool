@@ -5,6 +5,7 @@ import "./App.css";
 import LoginPage from "./pages/LoginPage";
 import UserRegisterPage from "./pages/UserRegisterPage";
 import CompanyRegisterPage from "./pages/CompanyRegisterPage";
+import HomePage from "./pages/HomePage";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route path="/" element={<LoginPage />} />
         <Route path="/UserRegister" element={<UserRegisterPage />} />
         <Route path="/CompanyRegister" element={<CompanyRegisterPage />} />
+        <Route path="/Home" element={<HomePage />} />
       </Routes>
     </BrowserRouter>
   );

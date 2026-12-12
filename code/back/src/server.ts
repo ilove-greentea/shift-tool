@@ -2,6 +2,10 @@ import { pool } from "./db";
 import bcrypt from "bcrypt";
 import express from "express";
 import cors from "cors";
+import dotenv from "dotenv";
+import jwt from "jsonwebtoken";
+
+dotenv.config();
 
 const app = express();
 
@@ -12,6 +16,7 @@ app.get("/", (_, res) => {
   res.send("Shift API Running");
 });
 
+/* ユーザーのログイン処理 */
 app.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
@@ -19,19 +24,34 @@ app.post("/login", async (req, res) => {
     email,
   ]);
 
+  /*const loginErrorMessage = "メールアドレスまたはパスワードが違います";リリース時に実装*/
+
   if (userResult.rows.length === 0) {
     return res.status(400).json({ message: "ユーザーが存在しません" });
+    /*return res.status(400).json({ message: loginErrorMessage });リリース時に実装*/
   }
 
   const isMatch = await bcrypt.compare(password, userResult.rows[0].password);
 
   if (!isMatch) {
     return res.status(400).json({ message: "パスワードが間違っています" });
+    /*return res.status(400).json({ message: loginErrorMessage });リリース時に実装*/
   }
 
-  res.json({ message: "ログイン成功" });
+  const token = jwt.sign(
+    {
+      userId: userResult.rows[0].id,
+      companyId: userResult.rows[0].company_id,
+      role: userResult.rows[0].role,
+    },
+    process.env.JWT_SECRET as string,
+    { expiresIn: "1d" },
+  );
+
+  res.json({ message: "ログイン成功", token });
 });
 
+/* ユーザーの登録処理 */
 app.post("/register", async (req, res) => {
   const { companyCode, name, email, password } = req.body;
   const hashedPassword = await bcrypt.hash(password, 10);
@@ -53,6 +73,7 @@ app.post("/register", async (req, res) => {
   res.json({ message: "登録データ受信成功" });
 });
 
+/* 企業の登録処理 */
 app.post("/company/register", async (req, res) => {
   const { companyName, telephone, name, email, password } = req.body;
   const companyCode = generateCompanyCode();
@@ -79,6 +100,7 @@ app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
 
+/* 企業コードを生成する関数 */
 function generateCompanyCode() {
   const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let code = "";
