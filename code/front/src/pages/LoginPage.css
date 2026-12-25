@@ -1,23 +1,55 @@
-form {
+body {
+  background-color: #435b83;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  justify-content: center;
   align-items: center;
 }
 
+.login-form {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  align-items: center;
+  justify-content: center;
+}
+
+input,
+button {
+  width: 400px;
+  height: 40px;
+  border-radius: 40px;
+}
+
 input {
-  width: 70%;
+  font-family: "hare", Arial, sans-serif;
   padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: none;
+  color: #000;
+}
+
+.password {
+  display: flex;
+  flex-direction: column;
 }
 
 button {
-  width: 70%;
   padding: 10px;
-  background-color: #007bff;
+  width: 200px;
+  background-color: #aac6ff;
   color: white;
   border: none;
-  border-radius: 4px;
   cursor: pointer;
+}
+
+input[type="password"] {
+  font-family: Arial, sans-serif;
+  color: #000;
+  -webkit-text-fill-color: #000;
+}
+
+input[type="password"]::placeholder {
+  font-family: "hare", sans-serif;
+  color: #666;
+  -webkit-text-fill-color: #666;
 }

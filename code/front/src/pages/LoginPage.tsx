@@ -10,23 +10,28 @@ function LoginPage() {
 
   return (
     <div>
-      <h1>Shift Tool</h1>
-      <h3>ログイン</h3>
-      <form>
-        <p>メールアドレス</p>
-        <input
-          type="email"
-          placeholder="メールアドレス"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <p>パスワード</p>
-        <input
-          type="password"
-          placeholder="パスワード"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+      <form className="login-form">
+        <h1>Shift Tool</h1>
+        <div className="email">
+          <h3>メールアドレス</h3>
+          <input
+            type="email"
+            placeholder="メールアドレス"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+        <div className="password">
+          <h3>パスワード</h3>
+          <input
+            type="password"
+            placeholder="パスワード"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <a href="#forgot-password">パスワードを忘れた場合はこちら</a>
+          <Link to="/UserRegister">新規登録はこちら</Link>
+        </div>
         <button
           type="submit"
           onClick={(e) => {
@@ -55,8 +60,6 @@ function LoginPage() {
         >
           ログイン
         </button>
-        <a href="#forgot-password">パスワードを忘れた場合はこちら</a>
-        <Link to="/UserRegister">新規登録はこちら</Link>
       </form>
     </div>
   );

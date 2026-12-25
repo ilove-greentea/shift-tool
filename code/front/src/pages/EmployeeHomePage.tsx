@@ -1,7 +1,32 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import "./AdminHomePage.css";
+import FeatureMenu from "../components/home/FeatureMenu";
 
-function EmployeeHomePage() {
+const adminFeatures = [
+  {
+    label: "シフト提出",
+    icon: "/img/ic043.png",
+    to: "/shift/submit",
+  },
+  {
+    label: "従業員一覧",
+    icon: "/img/ic013.png",
+    to: "/employees",
+  },
+  {
+    label: "シフト一覧",
+    icon: "/img/319.png",
+    to: "/shifts",
+  },
+  {
+    label: "各種設定",
+    icon: "/img/ic007.png",
+    to: "/settings",
+  },
+];
+
+function AdminHomePage() {
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -27,10 +52,38 @@ function EmployeeHomePage() {
 
   return (
     <div>
-      <h1>Shift Tool</h1>
-      <h2>従業員ホーム</h2>
+      <header>
+        <div className="title">
+          <h2>Shift Tool</h2>
+          <h3>従業員ホーム</h3>
+        </div>
+        <div className="logout">
+          <button
+            onClick={() => {
+              localStorage.removeItem("token");
+              navigate("/");
+            }}
+          >
+            ログアウト
+          </button>
+        </div>
+      </header>
+      <div className="body">
+        <section className="main">
+          <section className="features">
+            <p>機能一覧</p>
+            <FeatureMenu features={adminFeatures} />
+          </section>
+          <section className="tasks">
+            <p>タスク一覧</p>
+          </section>
+        </section>
+        <section className="news">
+          <p>最新の通知</p>
+        </section>
+      </div>
     </div>
   );
 }
 
-export default EmployeeHomePage;
+export default AdminHomePage;

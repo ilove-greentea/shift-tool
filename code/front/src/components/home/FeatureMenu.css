@@ -1,0 +1,6 @@
+.feature-menu {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 125px);
+  gap: 50px;
+}
