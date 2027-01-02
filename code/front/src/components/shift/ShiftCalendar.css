@@ -1,0 +1,58 @@
+.calendar_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar_buttons {
+  display: flex;
+  gap: 1px;
+}
+
+.calendar_back,
+.calendar_next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background-color: #435b83;
+  color: aliceblue;
+  border-radius: 0px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: 100%;
+  gap: 1px;
+  background-color: #000;
+  border: 1px solid #000;
+}
+
+.calendar_dayOfWeek {
+  height: 60px;
+  background-color: #435b83;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+}
+
+.calendar_day {
+  width: 100%;
+  height: 70px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: black;
+  cursor: pointer;
+}

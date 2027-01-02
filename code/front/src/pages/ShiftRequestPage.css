@@ -1,0 +1,80 @@
+.calendar_area {
+  width: 80vw;
+  padding: 30px 40px;
+}
+.info_area {
+  width: 20vw;
+  padding: 30px 40px;
+}
+
+.schedule_modal {
+  width: 400px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  padding: 20px;
+  border: 1px solid #435b83;
+  border-radius: 8px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.schedule_table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.schedule_table th,
+.schedule_table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.schedule_table th {
+  width: 20%;
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+.schedule_buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.label_buttons {
+  width: max-content;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.add_buttons {
+  width: 30%;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.label_button,
+.add_button {
+  padding: 0;
+  width: 70px;
+  height: 30px;
+  background-color: #aac6ff;
+}
+
+.add_button {
+  background-color: #435b83;
+  color: white;
+}
+
+.schedule_table input[type="time"] {
+  width: auto;
+}

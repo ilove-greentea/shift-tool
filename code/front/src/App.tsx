@@ -7,6 +7,9 @@ import UserRegisterPage from "./pages/UserRegisterPage";
 import CompanyRegisterPage from "./pages/CompanyRegisterPage";
 import AdminHomePage from "./pages/AdminHomePage";
 import EmployeeHomePage from "./pages/EmployeeHomePage";
+import ShiftCreatePage from "./pages/ShiftCreatePage";
+import ShiftEditPage from "./pages/ShiftEditPage";
+import ShiftRequestPage from "./pages/ShiftRequestPage";
 
 function App() {
   return (
@@ -17,6 +20,9 @@ function App() {
         <Route path="/CompanyRegister" element={<CompanyRegisterPage />} />
         <Route path="/Home-Admin" element={<AdminHomePage />} />
         <Route path="/Home-Employee" element={<EmployeeHomePage />} />
+        <Route path="/shift/create" element={<ShiftCreatePage />} />
+        <Route path="/shift/create/:date" element={<ShiftEditPage />} />
+        <Route path="/shift/submit" element={<ShiftRequestPage />} />
       </Routes>
     </BrowserRouter>
   );

@@ -1,0 +1,28 @@
+.main {
+  width: 80vw;
+  padding: 0;
+}
+
+.calendar_title {
+  color: #000;
+  font-size: 24px;
+}
+
+.calendar_info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.calendar_icon_info {
+  display: flex;
+}
+
+.calendar_info_text {
+  color: #000;
+  font-size: 16px;
+}
+
+.calendar_info_img {
+  width: 30px;
+  height: auto;
+}

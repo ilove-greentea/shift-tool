@@ -1,0 +1,119 @@
+.timetable_info {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+}
+
+.timetable_title,
+.timetable_date {
+  font-size: 24px;
+  color: #000;
+}
+
+.timetable {
+  width: 70vw;
+  padding: 30px 40px;
+}
+
+.table {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.table_title {
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.table_items {
+  flex: 1;
+  min-width: 0;
+}
+
+.table_header_title {
+  width: 100px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #aac6ff;
+  color: white;
+  border-right: solid 1px #000;
+}
+
+.timetable_scroll {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #000 #aac6ff;
+}
+
+.timetable_hours {
+  display: grid;
+  grid-template-columns: repeat(24, 50px) 25px;
+  width: max-content;
+  background-color: #aac6ff;
+}
+
+.timetable_hour {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.shift_row,
+.shift_time_row {
+  height: 40px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #999;
+}
+
+.shift_time_row {
+  width: 1225px;
+  position: relative;
+  background-color: white;
+}
+
+.sub {
+  width: 30vw;
+  padding: 30px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.employee_list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.employee_list_items {
+  width: 100%;
+  height: 350px;
+  overflow-y: auto;
+  border: 1px solid #000;
+  background-color: #fff;
+}
+
+.button_group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.button_group button {
+  width: 70%;
+  height: 40px;
+  background-color: #aac6ff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
